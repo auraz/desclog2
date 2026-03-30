@@ -8,9 +8,9 @@ Multi-valued logic for Python.
 uv add desclog2
 ```
 
-## Ternary (Kleene)
+## Ternary (Descartes opposites)
 
-Three values: TRUE (1), UNKNOWN (0), FALSE (-1). AND = min, OR = max, NOT = negate.
+Three values with one pair of binary opposites: TRUE↔FALSE, and UNKNOWN as neutral.
 
 ```python
 from desclog2 import Ternary

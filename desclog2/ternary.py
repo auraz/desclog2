@@ -1,4 +1,4 @@
-"""Ternary (three-valued) logic type using Kleene semantics."""
+"""Three-valued logic with one pair of binary opposites."""
 
 from enum import IntEnum
 from functools import total_ordering
@@ -6,7 +6,7 @@ from functools import total_ordering
 
 @total_ordering
 class Ternary(IntEnum):
-    """Three-valued logic: TRUE (1), UNKNOWN (0), FALSE (-1)."""
+    """Three values: TRUE↔FALSE as binary opposites, UNKNOWN as neutral."""
 
     FALSE = -1
     UNKNOWN = 0
