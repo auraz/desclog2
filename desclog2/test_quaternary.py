@@ -2,37 +2,69 @@
 
 import pytest
 
-from desclog2.quaternary import Quaternary, _AND, _OR, _OPPOSITE
+from desclog2.quaternary import Quaternary
 
 ALL = list(Quaternary)
 
 
 @pytest.mark.parametrize("a", ALL)
 @pytest.mark.parametrize("b", ALL)
-def test_and(a: Quaternary, b: Quaternary) -> None:
-    assert (a & b) == Quaternary(_AND[(a.value, b.value)])
+def test_and_commutative(a: Quaternary, b: Quaternary) -> None:
+    assert (a & b) == (b & a)
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_and_identity(a: Quaternary) -> None:
+    assert (Quaternary.B & a) == a
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_and_absorber(a: Quaternary) -> None:
+    assert (Quaternary.N & a) == Quaternary.N
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_and_idempotent(a: Quaternary) -> None:
+    assert (a & a) == a
+
+
+def test_and_opposites() -> None:
+    assert (Quaternary.O1 & Quaternary.O2) == Quaternary.N
 
 
 @pytest.mark.parametrize("a", ALL)
 @pytest.mark.parametrize("b", ALL)
-def test_or(a: Quaternary, b: Quaternary) -> None:
-    assert (a | b) == Quaternary(_OR[(a.value, b.value)])
+def test_or_commutative(a: Quaternary, b: Quaternary) -> None:
+    assert (a | b) == (b | a)
 
 
 @pytest.mark.parametrize("a", ALL)
-def test_not(a: Quaternary) -> None:
-    assert ~a == Quaternary(_OPPOSITE[a.value])
+def test_or_identity(a: Quaternary) -> None:
+    assert (Quaternary.N | a) == a
 
 
 @pytest.mark.parametrize("a", ALL)
-def test_opposite(a: Quaternary) -> None:
+def test_or_absorber(a: Quaternary) -> None:
+    assert (Quaternary.B | a) == Quaternary.B
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_or_idempotent(a: Quaternary) -> None:
+    assert (a | a) == a
+
+
+def test_or_opposites() -> None:
+    assert (Quaternary.O1 | Quaternary.O2) == Quaternary.B
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_not_involution(a: Quaternary) -> None:
+    assert ~~a == a
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_opposite_is_not(a: Quaternary) -> None:
     assert a.opposite == ~a
-
-
-@pytest.mark.parametrize("a", ALL)
-def test_bool_raises(a: Quaternary) -> None:
-    with pytest.raises(ValueError):
-        bool(a)
 
 
 @pytest.mark.parametrize("a", ALL)
@@ -40,6 +72,12 @@ def test_bool_raises(a: Quaternary) -> None:
 def test_de_morgan(a: Quaternary, b: Quaternary) -> None:
     assert ~(a & b) == (~a | ~b)
     assert ~(a | b) == (~a & ~b)
+
+
+@pytest.mark.parametrize("a", ALL)
+def test_bool_raises(a: Quaternary) -> None:
+    with pytest.raises(ValueError):
+        bool(a)
 
 
 @pytest.mark.parametrize("result", [Quaternary.O1 & Quaternary.O2, Quaternary.B | Quaternary.N, ~Quaternary.O1])
