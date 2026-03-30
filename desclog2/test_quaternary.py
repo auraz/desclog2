@@ -27,7 +27,7 @@ def test_or(a: Quaternary, b: Quaternary, expected: Quaternary) -> None:
     assert (a | b) == expected
 
 
-@pytest.mark.parametrize("a, expected", [(T, F), (F, T), (B, B), (N, N)])
+@pytest.mark.parametrize("a, expected", [(T, F), (F, T), (B, N), (N, B)])
 def test_not(a: Quaternary, expected: Quaternary) -> None:
     assert ~a == expected
 

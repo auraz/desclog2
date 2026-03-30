@@ -16,7 +16,6 @@ _OR = {
     (3, 1): 1, (3, 0): 3, (3, 2): 1, (3, 3): 3,
 }
 
-_NOT = {1: 0, 0: 1, 2: 2, 3: 3}
 _OPPOSITE = {1: 0, 0: 1, 2: 3, 3: 2}
 
 
@@ -35,7 +34,7 @@ class Quaternary(Enum):
         return Quaternary(_OR[(self.value, Quaternary(other).value)])
 
     def __invert__(self) -> "Quaternary":
-        return Quaternary(_NOT[self.value])
+        return Quaternary(_OPPOSITE[self.value])
 
     @property
     def opposite(self) -> "Quaternary":
