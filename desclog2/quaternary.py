@@ -20,12 +20,12 @@ _OPPOSITE = {1: 0, 0: 1, 2: 3, 3: 2}
 
 
 class Quaternary(Enum):
-    """Four values: TRUE↔FALSE, BOTH↔NONE as binary opposites."""
+    """Four values: T↔F, B↔N as binary opposites."""
 
-    TRUE = 1
-    FALSE = 0
-    BOTH = 2
-    NONE = 3
+    T = 1
+    F = 0
+    B = 2
+    N = 3
 
     def __and__(self, other: "Quaternary") -> "Quaternary":
         return Quaternary(_AND[(self.value, Quaternary(other).value)])
@@ -38,13 +38,13 @@ class Quaternary(Enum):
 
     @property
     def opposite(self) -> "Quaternary":
-        """Binary opposite: TRUE↔FALSE, BOTH↔NONE."""
+        """Binary opposite: T↔F, B↔N."""
         return Quaternary(_OPPOSITE[self.value])
 
     def __bool__(self) -> bool:
-        if self in (Quaternary.NONE, Quaternary.BOTH):
+        if self in (Quaternary.N, Quaternary.B):
             raise ValueError(f"Cannot convert {self.name} to bool")
-        return self is Quaternary.TRUE
+        return self is Quaternary.T
 
     def __repr__(self) -> str:
         return self.name

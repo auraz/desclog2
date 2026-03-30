@@ -4,7 +4,7 @@ import pytest
 
 from desclog2.quaternary import Quaternary
 
-T, F, B, N = Quaternary.TRUE, Quaternary.FALSE, Quaternary.BOTH, Quaternary.NONE
+T, F, B, N = Quaternary.T, Quaternary.F, Quaternary.B, Quaternary.N
 
 
 @pytest.mark.parametrize("a, b, expected", [
