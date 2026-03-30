@@ -34,22 +34,34 @@ T | F        # TRUE
 | U   | T | U | U |
 | F   | T | U | F |
 
-## Quaternary (Belnap)
+## Quaternary (Cartesian opposites)
 
-Four values encoded as 2-bit `(told_true, told_false)`: NONE (00), FALSE (01), TRUE (10), BOTH (11).
+Cartesian product of two TRUE↔FALSE axes, encoded as 2-bit `(axis1, axis2)`:
+
+```
+        Axis 2
+         TRUE
+          |
+FALSE --- + --- TRUE   Axis 1
+          |
+        FALSE
+```
+
+NONE (0,0), FALSE (0,1), TRUE (1,0), BOTH (1,1). Binary opposites: TRUE↔FALSE, BOTH↔NONE.
 
 ```python
 from desclog2 import Quaternary
 
 T, F, B, N = Quaternary.TRUE, Quaternary.FALSE, Quaternary.BOTH, Quaternary.NONE
 
-T & B        # BOTH
-B | N        # TRUE
-~B           # BOTH
-~N           # NONE
+T & B          # BOTH
+B | N          # TRUE
+~B             # BOTH
+T.opposite     # FALSE
+B.opposite     # NONE
 ```
 
-AND: bitwise-AND on truth bit, bitwise-OR on falsity bit.
+AND: bitwise-AND on axis 1, bitwise-OR on axis 2.
 
 | AND | T | F | B | N |
 |-----|---|---|---|---|
@@ -58,7 +70,7 @@ AND: bitwise-AND on truth bit, bitwise-OR on falsity bit.
 | B   | B | F | B | F |
 | N   | N | F | F | N |
 
-OR: bitwise-OR on truth bit, bitwise-AND on falsity bit.
+OR: bitwise-OR on axis 1, bitwise-AND on axis 2.
 
 | OR  | T | F | B | N |
 |-----|---|---|---|---|

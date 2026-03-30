@@ -1,10 +1,10 @@
-"""Four-valued (Belnap) logic using bilattice semantics."""
+"""Four-valued logic as Cartesian product of two binary oppositions."""
 
 from enum import IntEnum
 
 
 class Quaternary(IntEnum):
-    """Four-valued logic encoded as 2-bit (told_true, told_false)."""
+    """Cartesian product of two TRUE↔FALSE axes, encoded as 2-bit (axis1, axis2)."""
 
     NONE = 0b00
     FALSE = 0b01

@@ -1,4 +1,4 @@
-"""Tests for four-valued (Belnap) logic."""
+"""Tests for four-valued Cartesian logic."""
 
 import pytest
 
