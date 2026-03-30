@@ -46,6 +46,11 @@ def test_bool_raises(val: Quaternary) -> None:
         bool(val)
 
 
+@pytest.mark.parametrize("a, expected", [(T, F), (F, T), (B, N), (N, B)])
+def test_opposite(a: Quaternary, expected: Quaternary) -> None:
+    assert a.opposite == expected
+
+
 @pytest.mark.parametrize("result", [T & F, T | N, ~B])
 def test_returns_quaternary(result: Quaternary) -> None:
     assert type(result) is Quaternary

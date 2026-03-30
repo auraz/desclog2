@@ -21,6 +21,11 @@ class Ternary(IntEnum):
     def __invert__(self) -> "Ternary":
         return Ternary(-self.value)
 
+    @property
+    def opposite(self) -> "Ternary":
+        """Binary opposite: TRUE↔FALSE, UNKNOWN↔UNKNOWN."""
+        return Ternary(-self.value)
+
     def __bool__(self) -> bool:
         if self is Ternary.UNKNOWN:
             raise ValueError("Cannot convert UNKNOWN to bool")

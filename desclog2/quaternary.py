@@ -23,6 +23,11 @@ class Quaternary(IntEnum):
         v = self.value
         return Quaternary(((v & 1) << 1) | (v >> 1))
 
+    @property
+    def opposite(self) -> "Quaternary":
+        """Binary opposite: TRUE↔FALSE, BOTH↔NONE."""
+        return Quaternary(self.value ^ 0b11)
+
     def __bool__(self) -> bool:
         if self in (Quaternary.NONE, Quaternary.BOTH):
             raise ValueError(f"Cannot convert {self.name} to bool")

@@ -55,6 +55,11 @@ def test_str() -> None:
     assert str(U) == "unknown"
 
 
+@pytest.mark.parametrize("a, expected", [(T, F), (F, T), (U, U)])
+def test_opposite(a: Ternary, expected: Ternary) -> None:
+    assert a.opposite == expected
+
+
 @pytest.mark.parametrize("result", [T & U, T | F, ~U])
 def test_returns_ternary(result: Ternary) -> None:
     assert type(result) is Ternary
