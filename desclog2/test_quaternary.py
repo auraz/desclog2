@@ -58,6 +58,36 @@ def test_or_opposites() -> None:
 
 
 @pytest.mark.parametrize("a", ALL)
+@pytest.mark.parametrize("b", ALL)
+@pytest.mark.parametrize("c", ALL)
+def test_and_associative(a: Quaternary, b: Quaternary, c: Quaternary) -> None:
+    assert ((a & b) & c) == (a & (b & c))
+
+
+@pytest.mark.parametrize("a", ALL)
+@pytest.mark.parametrize("b", ALL)
+@pytest.mark.parametrize("c", ALL)
+def test_or_associative(a: Quaternary, b: Quaternary, c: Quaternary) -> None:
+    assert ((a | b) | c) == (a | (b | c))
+
+
+@pytest.mark.parametrize("a", ALL)
+@pytest.mark.parametrize("b", ALL)
+@pytest.mark.parametrize("c", ALL)
+def test_and_transitive(a: Quaternary, b: Quaternary, c: Quaternary) -> None:
+    if (a & b) == a and (b & c) == b:
+        assert (a & c) == a
+
+
+@pytest.mark.parametrize("a", ALL)
+@pytest.mark.parametrize("b", ALL)
+@pytest.mark.parametrize("c", ALL)
+def test_distributive(a: Quaternary, b: Quaternary, c: Quaternary) -> None:
+    assert (a & (b | c)) == ((a & b) | (a & c))
+    assert (a | (b & c)) == ((a | b) & (a | c))
+
+
+@pytest.mark.parametrize("a", ALL)
 def test_not_involution(a: Quaternary) -> None:
     assert ~~a == a
 
