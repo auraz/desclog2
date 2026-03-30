@@ -1,4 +1,4 @@
-"""Tests for four-valued Cartesian logic."""
+"""Tests for four-valued logic with Descartes opposites."""
 
 import pytest
 

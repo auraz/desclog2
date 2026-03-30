@@ -1,10 +1,10 @@
-"""Four-valued logic as Cartesian product of two binary oppositions."""
+"""Four-valued logic with two pairs of binary opposites."""
 
 from enum import IntEnum
 
 
 class Quaternary(IntEnum):
-    """Cartesian product of two TRUE↔FALSE axes, encoded as 2-bit (axis1, axis2)."""
+    """Four values: TRUE↔FALSE, BOTH↔NONE as binary opposites."""
 
     NONE = 0b00
     FALSE = 0b01
