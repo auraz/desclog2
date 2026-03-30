@@ -1,0 +1,20 @@
+[project]
+name = "desclog2"
+version = "0.1.0"
+description = "Ternary logic for Python"
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 170
+
+[tool.pytest.ini_options]
+testpaths = ["desclog2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
