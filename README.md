@@ -1,6 +1,6 @@
 # desclog2
 
-Multi-valued logic for Python.
+Four-valued logic with Descartes opposites for Python.
 
 ## Install
 
@@ -8,33 +8,7 @@ Multi-valued logic for Python.
 uv add desclog2
 ```
 
-## Ternary (Descartes opposites)
-
-Three values with one pair of binary opposites: TRUE↔FALSE, and UNKNOWN as neutral.
-
-```python
-from desclog2 import Ternary
-
-T, U, F = Ternary.TRUE, Ternary.UNKNOWN, Ternary.FALSE
-
-T & U        # UNKNOWN
-T | F        # TRUE
-~U           # UNKNOWN
-```
-
-| AND | T | U | F |
-|-----|---|---|---|
-| T   | T | U | F |
-| U   | U | U | F |
-| F   | F | F | F |
-
-| OR  | T | U | F |
-|-----|---|---|---|
-| T   | T | T | T |
-| U   | T | U | U |
-| F   | T | U | F |
-
-## Quaternary (Descartes opposites)
+## Usage
 
 Four values with two pairs of binary opposites: TRUE↔FALSE, BOTH↔NONE.
 
