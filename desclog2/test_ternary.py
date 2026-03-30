@@ -53,3 +53,8 @@ def test_repr() -> None:
 
 def test_str() -> None:
     assert str(U) == "unknown"
+
+
+@pytest.mark.parametrize("result", [T & U, T | F, ~U])
+def test_returns_ternary(result: Ternary) -> None:
+    assert type(result) is Ternary
